@@ -1,0 +1,65 @@
+<div
+  class="fixed inset-0 bg-surface z-50 flex flex-col items-center justify-center"
+  data-controller="timer sound"
+  data-timer-session-id-value="<%= session_record.id %>"
+  data-timer-duration-value="<%= session_record.duration_minutes %>"
+  data-action="timer:completed->sound#playWarp"
+>
+  <%# Status indicator %>
+  <div class="mb-8">
+    <span
+      class="text-sm tracking-[0.3em] text-accent uppercase"
+      data-timer-target="status"
+    >
+      WARPING
+    </span>
+  </div>
+
+  <%# Countdown display %>
+  <div class="flex items-baseline gap-2 mb-4">
+    <span class="text-9xl font-bold text-gray-100 tabular-nums" data-timer-target="minutes">
+      <%= "%02d" % session_record.duration_minutes %>
+    </span>
+    <span class="text-7xl font-bold text-gray-600 animate-pulse-glow">:</span>
+    <span class="text-9xl font-bold text-gray-100 tabular-nums" data-timer-target="seconds">
+      00
+    </span>
+  </div>
+
+  <%# Progress bar %>
+  <div class="w-80 h-1 bg-surface-light rounded-full mb-12 overflow-hidden">
+    <div
+      class="h-full bg-accent rounded-full transition-all duration-1000 ease-linear"
+      style="width: var(--progress, 0%)"
+    ></div>
+  </div>
+
+  <%# Controls %>
+  <div class="flex items-center gap-4 mb-12">
+    <button
+      class="btn-ghost px-6 py-2 text-sm tracking-wider"
+      data-timer-target="pauseBtn"
+      data-action="click->timer#togglePause"
+    >
+      PAUSE
+    </button>
+    <button
+      class="text-sm text-gray-600 hover:text-red-400 transition-colors cursor-pointer px-4 py-2"
+      data-action="click->timer#abort"
+    >
+      ABORT
+    </button>
+  </div>
+
+  <%# Sound toggle %>
+  <button
+    class="text-xs text-gray-600 hover:text-gray-400 transition-colors cursor-pointer tracking-wide"
+    data-action="click->sound#toggle"
+    data-sound-target="toggleBtn"
+  >
+    SOUND: ON
+  </button>
+
+  <%# Planet reveal container %>
+  <div data-timer-target="result"></div>
+</div>

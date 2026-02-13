@@ -1,0 +1,37 @@
+<% if params[:session_id].present? %>
+  <% session_record = Session.find(params[:session_id]) %>
+  <% if session_record.in_progress? %>
+    <%= render "sessions/timer", session_record: session_record %>
+  <% end %>
+<% else %>
+  <div class="hud-panel max-w-md w-full text-center animate-fade-in-up" data-controller="duration">
+    <h1 class="text-2xl font-bold text-accent mb-2 tracking-wide">SET WARP DURATION</h1>
+    <p class="text-gray-500 text-sm mb-8">Select focus length in minutes</p>
+
+    <div class="grid grid-cols-4 gap-3 mb-8">
+      <% Session::DURATIONS.each do |d| %>
+        <button
+          type="button"
+          class="duration-btn bg-surface border border-hud-border rounded-lg py-3 text-lg font-bold transition-all cursor-pointer"
+          data-duration-target="option"
+          data-action="click->duration#select"
+          data-value="<%= d %>"
+        >
+          <%= d %>
+        </button>
+      <% end %>
+    </div>
+
+    <div class="text-5xl font-bold text-accent mb-2 animate-pulse-glow" data-duration-target="display">
+      50
+    </div>
+    <div class="text-gray-500 text-sm mb-8">MINUTES</div>
+
+    <%= form_with url: sessions_path, method: :post, class: "inline" do |f| %>
+      <input type="hidden" name="duration_minutes" value="50" data-duration-target="input">
+      <button type="submit" class="btn-primary text-lg tracking-wider w-full">
+        ENGAGE WARP
+      </button>
+    <% end %>
+  </div>
+<% end %>

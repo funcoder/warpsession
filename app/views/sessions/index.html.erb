@@ -1,0 +1,43 @@
+<% content_for(:title, "Galaxy Log — Warp Session") %>
+
+<div class="w-full max-w-3xl">
+  <div class="text-center mb-10">
+    <h1 class="text-3xl font-bold text-accent tracking-wider mb-2">GALAXY LOG</h1>
+    <p class="text-gray-500 text-sm">
+      <%= @sessions.count %> planet<%= @sessions.count == 1 ? "" : "s" %> discovered
+      <% if @sessions.any? %>
+        &middot; <%= @sessions.sum(:duration_minutes) %> minutes focused
+      <% end %>
+    </p>
+  </div>
+
+  <% if @sessions.any? %>
+    <div class="space-y-4">
+      <% @sessions.each_with_index do |s, i| %>
+        <div class="hud-panel flex items-center gap-6 animate-fade-in-up" style="animation-delay: <%= i * 0.05 %>s">
+          <div class="shrink-0 w-12 h-12 rounded-full bg-accent/10 border border-accent/30 flex items-center justify-center text-accent text-xs font-bold tracking-wider">
+            <%= s.planet_type.split(" ").map { |w| w[0] }.join %>
+          </div>
+
+          <div class="flex-1 min-w-0">
+            <div class="flex items-baseline gap-3 mb-1">
+              <h2 class="text-lg font-bold text-gray-100 truncate"><%= s.planet_name %></h2>
+              <span class="text-xs text-gray-500 uppercase tracking-wider shrink-0"><%= s.planet_type %></span>
+            </div>
+            <p class="text-sm text-gray-400 truncate"><%= s.planet_description %></p>
+          </div>
+
+          <div class="shrink-0 text-right">
+            <div class="text-sm font-bold text-gray-300"><%= s.duration_minutes %> min</div>
+            <div class="text-xs text-gray-600"><%= s.started_at.strftime("%b %-d, %Y") %></div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="hud-panel text-center py-12">
+      <p class="text-gray-500 mb-4">No planets discovered yet.</p>
+      <a href="<%= root_path %>" class="btn-primary inline-block">BEGIN FIRST WARP</a>
+    </div>
+  <% end %>
+</div>
