@@ -48,12 +48,16 @@ export default class extends Controller {
   togglePause() {
     this.paused = !this.paused
 
+    const starfield = this.application.getControllerForElementAndIdentifier(this.element, "starfield")
+
     if (this.paused) {
       this.statusTarget.textContent = "PAUSED"
       this.pauseBtnTarget.textContent = "RESUME"
+      if (starfield) starfield.pause()
     } else {
       this.statusTarget.textContent = "WARPING"
       this.pauseBtnTarget.textContent = "PAUSE"
+      if (starfield) starfield.resume()
     }
   }
 
