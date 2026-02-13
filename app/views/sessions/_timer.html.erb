@@ -3,6 +3,7 @@
   data-controller="timer sound starfield"
   data-timer-session-id-value="<%= session_record.id %>"
   data-timer-duration-value="<%= session_record.duration_minutes %>"
+  data-starfield-seed-value="<%= session_record.seed %>"
   data-action="timer:completed->sound#playWarp"
 >
   <%# Animated starfield canvas %>

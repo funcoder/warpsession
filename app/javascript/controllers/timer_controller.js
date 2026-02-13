@@ -114,5 +114,8 @@ export default class extends Controller {
     const elapsed = this.totalSeconds - this.remaining
     const pct = (elapsed / this.totalSeconds) * 100
     this.element.style.setProperty("--progress", `${pct}%`)
+
+    const starfield = this.application.getControllerForElementAndIdentifier(this.element, "starfield")
+    if (starfield) starfield.setProgress(pct)
   }
 }
