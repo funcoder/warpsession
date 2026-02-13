@@ -1,24 +1,20 @@
-# README
+# Warp Session
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A focus timer where completing a session "warps" your spaceship to a new planet.
 
-Things you may want to cover:
+Pick a duration, hit Engage Warp, and watch the stars fly past while you focus. When the timer completes, you're rewarded with a procedurally generated planet — unique name, type, and description. Every completed session gets logged in your Galaxy Log.
 
-* Ruby version
+This was a fun weekend project. Nothing serious, just an excuse to build something with Rails 8 and Hotwire that felt more like a toy than a tool.
 
-* System dependencies
+## Run it
 
-* Configuration
+```
+bin/setup
+bin/dev
+```
 
-* Database creation
+Open `http://localhost:3000`.
 
-* Database initialization
+## Stack
 
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+Ruby on Rails 8, SQLite, Tailwind CSS, Hotwire (Turbo + Stimulus). No external APIs, no auth, no over-engineering.
